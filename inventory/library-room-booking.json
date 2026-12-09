@@ -1,0 +1,18 @@
+{
+  "inventory": 1,
+  "app": {
+    "app": "library-room-booking",
+    "repository": "DavidsonChoreo/library-room-booking",
+    "lifecycle": "incubating",
+    "passport": "valid",
+    "tier": "container",
+    "department": "Library",
+    "business_owner": {
+      "name": "Ashley Mills",
+      "email": "asmills@davidson.edu"
+    },
+    "purpose": "Let Davidson students, faculty, and staff quickly find and book select library meeting and study rooms from their phone or computer, writing each booking into Ad Astra.",
+    "created": "2026-12-08",
+    "review": "2027-12-08"
+  }
+}

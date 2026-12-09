@@ -1,6 +1,6 @@
 {
   "inventory": 1,
-  "generated": "2026-12-08T06:30:53.920Z",
+  "generated": "2026-12-09T06:37:10.231Z",
   "apps": [
     {
       "app": "AssemblyViz",
@@ -57,6 +57,19 @@
         }
       ],
       "purpose": "A public, live view of which classes are meeting right now in each campus building, built from the Registrar's course schedule, for students, visitors, and staff.",
+      "passport": "valid"
+    },
+    {
+      "app": "library-room-booking",
+      "repository": "DavidsonChoreo/library-room-booking",
+      "lifecycle": "incubating",
+      "tier": "container",
+      "department": "Library",
+      "business_owner": {
+        "name": "Ashley Mills",
+        "email": "asmills@davidson.edu"
+      },
+      "purpose": "Let Davidson students, faculty, and staff quickly find and book select library meeting and study rooms from their phone or computer, writing each booking into Ad Astra.",
       "passport": "valid"
     }
   ]
