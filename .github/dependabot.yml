@@ -1,0 +1,68 @@
+# Every action here is pinned to a commit SHA and every npm package to an exact
+# version. A pin never receives a security fix on its own, so this file is what
+# keeps the pins moving. Review each PR with .claude/skills/dependabot-review.
+#
+# What it tracks: `uses:` lines in .github/workflows and in each composite
+# action, and the root package.json and package-lock.json.
+#
+# What it cannot see, so these stay manual bumps:
+#   - the gitleaks version and checksum in actions/secrets/action.yml
+#   - the Syft image digest in .github/workflows/deploy.yml
+#   - `node-version: 22` in the workflows and the composite actions
+#
+# What it leaves alone on purpose (2026-12-15):
+#   - test/fixtures/pages-app/package-lock.json. The sample site has no
+#     dependencies, so there is nothing to update and nothing to raise an alert.
+#     If the fixture ever gains a dependency, pin it there and add an npm entry
+#     for that directory in the same PR.
+#   - test/fixtures/app. Its Containerfile carries a placeholder digest and its
+#     deploy stub has to match a hash in canonical/hashes.json, so an update to
+#     either would break the tests that read them.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    # "/" covers .github/workflows. A composite action's `uses:` lines are only
+    # seen in its own directory, so every directory with an action.yml is
+    # listed. A new action directory needs a line here.
+    directories:
+      - "/"
+      - "/actions/build"
+      - "/actions/check"
+      - "/actions/secrets"
+    schedule:
+      interval: "weekly"
+    # Hold every release for 7 days before proposing it. Most hijacked releases
+    # are caught and pulled within days, so waiting is the cheapest defence.
+    # Applies to version updates only; security updates are never delayed.
+    cooldown:
+      default-days: 7
+    # 2026-12-15: checks.yml and required.yml call this repository's own
+    # workflows and actions at `@v1`, the tag every hosted app calls (README,
+    # "Versions"). `@v2` is for a change that breaks apps and is adopted by
+    # hand, so Dependabot must never move these references.
+    ignore:
+      - dependency-name: "DavidsonChoreo/dc-choreo-workflows*"
+    groups:
+      actions:
+        patterns: ["*"]
+
+  # The root lockfile. The composite actions install it inside every hosted
+  # app's job, so each package here runs on the callers' runners.
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    # Hold every release for 7 days before proposing it. Most hijacked releases
+    # are caught and pulled within days, so waiting is the cheapest defence.
+    # Applies to version updates only; security updates are never delayed.
+    cooldown:
+      default-days: 7
+    groups:
+      npm-security:
+        applies-to: security-updates
+        patterns: ["*"]
+      npm-minor-patch:
+        applies-to: version-updates
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+      # Majors stay one PR per package so a breaking change is reviewed on its own.
