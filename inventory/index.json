@@ -1,6 +1,6 @@
 {
   "inventory": 1,
-  "generated": "2026-12-22T06:29:23.405Z",
+  "generated": "2026-12-23T06:29:31.562Z",
   "apps": [
     {
       "app": "AssemblyViz",
@@ -71,6 +71,12 @@
       },
       "purpose": "Let Davidson students, faculty, and staff quickly find and book select library meeting and study rooms from their phone or computer, writing each booking into Ad Astra.",
       "passport": "valid"
+    },
+    {
+      "app": "outage-followup",
+      "repository": "DavidsonChoreo/outage-followup",
+      "lifecycle": "incubating",
+      "passport": "missing"
     }
   ]
 }

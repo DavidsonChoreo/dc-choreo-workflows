@@ -1,0 +1,9 @@
+{
+  "inventory": 1,
+  "app": {
+    "app": "outage-followup",
+    "repository": "DavidsonChoreo/outage-followup",
+    "lifecycle": "incubating",
+    "passport": "missing"
+  }
+}
