@@ -13,9 +13,9 @@
     "@anthropic-ai/sdk": "0.128.0",
     "ajv": "8.20.0",
     "ajv-formats": "3.0.1",
-    "axe-core": "4.13.0",
-    "knip": "6.38.0",
-    "playwright-core": "1.63.0",
+    "axe-core": "4.14.1",
+    "knip": "6.54.0",
+    "playwright-core": "1.65.2",
     "yaml": "2.9.1"
   }
 }
