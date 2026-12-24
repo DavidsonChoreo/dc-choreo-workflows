@@ -4,6 +4,15 @@
     "app": "outage-followup",
     "repository": "DavidsonChoreo/outage-followup",
     "lifecycle": "incubating",
-    "passport": "missing"
+    "passport": "valid",
+    "tier": "container",
+    "department": "Technology & Innovation",
+    "business_owner": {
+      "name": "Nick Roberts",
+      "email": "niroberts@davidson.edu"
+    },
+    "purpose": "Helps T&I staff follow up on unplanned outages: it gathers outages from StatusPage and manual entries, assigns each for follow-up with guided steps, records an outage summary, and tracks action items to completion.",
+    "created": "2026-11-07",
+    "review": "2027-11-07"
   }
 }
